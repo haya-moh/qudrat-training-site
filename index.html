@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خطوة نحو القدرات</title>
+  <style>
+    :root{--purple:#6741a5;--dark:#4b2c7d;--pink:#f3eafd;--ink:#29233a;--muted:#716b7c;--green:#237a52;--red:#b43e4b}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:#faf8fd;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+    header{padding:48px 20px;text-align:center;color:white;background:linear-gradient(135deg,#6741a5,#9b70cc)}
+    header h1{margin:0 0 8px;font-size:clamp(2rem,5vw,3rem)}header p{margin:0}main{width:min(1050px,92%);margin:28px auto 60px}
+    .intro,.card,.qr-card{background:#fff;border:1px solid #eee8f5;border-radius:18px;box-shadow:0 8px 26px #37234f0c}
+    .intro{padding:22px;margin-bottom:22px}.intro p{margin:0}.qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:22px 0}
+    .qr-card{padding:20px;text-align:center}.qr-card h3{margin:0;color:var(--dark)}.qr-card p{margin:0 0 14px;color:var(--muted);font-size:.92rem}.qr-code{display:flex;justify-content:center;min-height:170px;align-items:center}
+    .card{padding:24px;margin-top:20px}h2{color:var(--dark);margin-top:0}.skill{padding:16px;border-radius:12px;background:#faf7fe;margin:12px 0}.skill h3{margin:0 0 6px;color:var(--purple)}.example{color:var(--muted);margin:4px 0 0}
+    button,.button{display:inline-block;border:0;border-radius:10px;padding:11px 18px;background:var(--purple);color:white;font:inherit;font-weight:bold;cursor:pointer;text-decoration:none}button:hover,.button:hover{background:var(--dark)}button.secondary{color:var(--dark);background:var(--pink)}
+    .question{padding:18px;margin:14px 0;border:1px solid #eee8f5;border-radius:12px}.question p{font-weight:bold;margin:0 0 10px}.option{display:block;padding:5px 0;cursor:pointer}.option input{margin-left:8px;accent-color:var(--purple)}
+    input[type=text]{width:min(100%,360px);padding:11px 12px;border:1px solid #d8cfe3;border-radius:9px;font:inherit}#result{margin-top:18px;font-weight:bold}.success{color:var(--green)}.fail{color:var(--red)}.certificate-area{display:none;margin-top:20px}
+    #certificate{display:block;width:min(100%,800px);height:auto;margin:16px 0;border:1px solid #ddd}.small{color:var(--muted);font-size:.9rem}footer{padding:20px;text-align:center;color:var(--muted)}
+  </style>
+</head>
+<body>
+<header><h1>خطوة نحو القدرات</h1><p>تدرّبي، اختبري مهاراتك، واحتفلي بإنجازك</p></header>
+<main>
+  <section class="intro"><p>منصة تدريبية تجريبية لطالبات الثانوية. ابدئي بمراجعة المهارات، ثم انتقلي إلى الاختبار. تحصلين على شهادة شكر عند تحقيق <strong>70٪</strong> أو أكثر.</p></section>
+  <section class="qr-grid">
+    <article class="qr-card"><h3>رمز التدريب</h3><p>امسحي الرمز للانتقال إلى قسم التدريب.</p><div class="qr-code" id="trainingQr"></div></article>
+    <article class="qr-card"><h3>رمز الاختبار</h3><p>امسحي الرمز للانتقال إلى قسم الاختبار.</p><div class="qr-code" id="testQr"></div></article>
+  </section>
+  <section class="card" id="training"><h2>التدريب على المهارات</h2>
+    <div class="skill"><h3>١. النسبة المئوية</h3><p>حوّلي النسبة إلى كسر عشري، ثم اضربيها في الكمية.</p><p class="example">مثال: ٢٠٪ من ١٥٠ = ٠٫٢ × ١٥٠ = ٣٠.</p></div>
+    <div class="skill"><h3>٢. التناسب</h3><p>استخدمي التناسب لإيجاد القيمة المجهولة بمعدل ثابت.</p><p class="example">مثال: ٣ دفاتر ثمنها ١٢ ريالًا؛ ثمن ٥ دفاتر = ٢٠ ريالًا.</p></div>
+    <div class="skill"><h3>٣. المتوسط الحسابي</h3><p>المتوسط = مجموع القيم ÷ عددها.</p><p class="example">مثال: متوسط ٦، ٨، ١٠ = ٨.</p></div>
+    <div class="skill"><h3>٤. الأنماط العددية</h3><p>ابحثي عن العلاقة الثابتة بين كل عدد والذي يليه.</p><p class="example">مثال: ٤، ٧، ١٠، ١٣… النمط هو إضافة ٣.</p></div>
+    <a class="button" href="#quiz">انتقلي إلى الاختبار</a>
+  </section>
+  <section class="card" id="quiz"><h2>اختبار المهارات</h2><p class="small">أجيبي عن جميع الأسئلة، ثم اضغطي «إظهار النتيجة».</p>
+    <form id="quizForm"></form><button id="submitButton" type="button">إظهار النتيجة</button><div id="result" aria-live="polite"></div>
+    <div class="certificate-area" id="certificateArea"><p class="success">أحسنتِ! اجتزتِ الاختبار. اكتبي اسمك لإعداد شهادة الشكر:</p>
+      <input id="studentName" type="text" placeholder="اسم الطالبة" maxlength="60"><button type="button" id="makeCertificate">إنشاء الشهادة</button>
+      <canvas id="certificate" width="1200" height="800"></canvas><button type="button" class="secondary" id="downloadCertificate">تنزيل الشهادة PNG</button>
+    </div>
+  </section>
+</main><footer>نموذج أولي تعليمي قابل للتطوير والتخصيص.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const questions=[
+ {text:"ما قيمة ٢٥٪ من ٢٠٠؟",options:["٢٥","٥٠","٧٥","١٠٠"],answer:1},
+ {text:"إذا كان ثمن ٤ أقلام ٢٠ ريالًا، فما ثمن ٦ أقلام؟",options:["٢٤","٢٦","٣٠","٣٦"],answer:2},
+ {text:"ما المتوسط الحسابي للأعداد ٤، ٦، ٨؟",options:["٥","٦","٧","٨"],answer:1},
+ {text:"ما العدد التالي: ٣، ٦، ٩، ١٢، …؟",options:["١٣","١٤","١٥","١٨"],answer:2},
+ {text:"كم تساوي ١٠٪ من ٧٠؟",options:["٧","١٠","١٧","٧٠"],answer:0},
+ {text:"إذا كانت ٥ زجاجات تكلف ١٥ ريالًا، فكم تكلف ٨ زجاجات؟",options:["١٨","٢١","٢٤","٣٠"],answer:2},
+ {text:"ما متوسط الأعداد ١٠، ١٢، ١٤، ١٦؟",options:["١٢","١٣","١٤","١٥"],answer:1},
+ {text:"ما العدد التالي: ٢، ٤، ٨، ١٦، …؟",options:["٢٠","٢٤","٣٠","٣٢"],answer:3}
+];
+const form=document.getElementById("quizForm");
+questions.forEach((q,i)=>{const f=document.createElement("fieldset");f.className="question";f.innerHTML=`<p>${i+1}. ${q.text}</p>`+q.options.map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("");form.appendChild(f)});
+document.getElementById("submitButton").addEventListener("click",()=>{let score=0,unanswered=0;questions.forEach((q,i)=>{const s=document.querySelector(`input[name="q${i}"]:checked`);if(!s)unanswered++;else if(Number(s.value)===q.answer)score++});const r=document.getElementById("result"),percentage=Math.round(score/questions.length*100);if(unanswered){r.className="fail";r.textContent=`أكملي الإجابة عن جميع الأسئلة أولًا. المتبقي: ${unanswered}`;document.getElementById("certificateArea").style.display="none";return}r.className=percentage>=70?"success":"fail";r.textContent=`نتيجتك: ${score} من ${questions.length} (${percentage}%). `+(percentage>=70?"اجتزتِ الاختبار!":"حاولي مراجعة التدريب ثم أعيدي المحاولة.");document.getElementById("certificateArea").style.display=percentage>=70?"block":"none"});
+document.getElementById("makeCertificate").addEventListener("click",()=>{const name=document.getElementById("studentName").value.trim();if(!name){alert("يرجى كتابة اسم الطالبة أولًا.");return}const canvas=document.getElementById("certificate"),ctx=canvas.getContext("2d");ctx.fillStyle="#fffdf9";ctx.fillRect(0,0,1200,800);ctx.strokeStyle="#8b68b5";ctx.lineWidth=14;ctx.strokeRect(35,35,1130,730);ctx.textAlign="center";ctx.direction="rtl";ctx.fillStyle="#6741a5";ctx.font="bold 62px Tahoma,Arial";ctx.fillText("شهادة شكر وتقدير",600,220);ctx.fillStyle="#51475d";ctx.font="34px Tahoma,Arial";ctx.fillText("تُقدَّم هذه الشهادة للطالبة",600,315);ctx.fillStyle="#382652";ctx.font="bold 48px Tahoma,Arial";ctx.fillText(name,600,405);ctx.fillStyle="#51475d";ctx.font="30px Tahoma,Arial";ctx.fillText("لاجتيازها اختبار المهارات التدريبية للقدرات",600,490);ctx.fillText("مع تمنياتنا لها بدوام التوفيق والنجاح",600,545);ctx.fillStyle="#8b68b5";ctx.font="24px Tahoma,Arial";ctx.fillText("منصة خطوة نحو القدرات",600,665)});
+document.getElementById("downloadCertificate").addEventListener("click",()=>{const name=document.getElementById("studentName").value.trim();if(!name){alert("أنشئي الشهادة أولًا.");return}const a=document.createElement("a");a.download="شهادة-شكر.png";a.href=document.getElementById("certificate").toDataURL("image/png");a.click()});
+function qr(id,destination){const el=document.getElementById(id);el.textContent="";new QRCode(el,{text:destination,width:160,height:160,correctLevel:QRCode.CorrectLevel.M})}
+const baseUrl="https://haya-moh.github.io/qudrat-training-site/";qr("trainingQr",baseUrl+"?view=training");qr("testQr",baseUrl+"?view=test");
+const view=new URLSearchParams(location.search).get("view");if(view=== "training"||view=== "test")window.addEventListener("load",()=>document.getElementById(view=== "training"?"training":"quiz").scrollIntoView({behavior:"smooth"}));
+</script>
+</body>
+</html>
